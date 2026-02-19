@@ -1,5 +1,27 @@
 const allPokData = JSON.parse(Deno.readTextFileSync("./data.json"));
 
+const colours = {
+  grass: "mediumseagreen",
+  poison: "mediumpurple",
+  fire: "goldenrod",
+  flying: "steelblue",
+  water: "dodgerblue",
+  bug: "brown",
+  normal: "gray",
+  ground: "peru",
+  fairy: "hotpink",
+  fighting: "crimson",
+  electric: "hsl(51deg 73% 50%)",
+  psychic: "orange",
+  rock: "dimgray",
+  ice: "darkcyan",
+  dragon: "mediumaquamarine",
+  ghost: "black",
+  dark: "slategray",
+  steel: "steelblue",
+  all: "dimgray",
+};
+
 const htmlHead = `<html>
   <head>
     <title>Pokedex</title>
@@ -96,7 +118,7 @@ let htmlBody = "";
 
 for (const pokemon of allPokData) {
   htmlBody += `<div class="card">
-          <div class="image-container">
+          <div class="image-container" style="background-image: linear-gradient(${colours[pokemon.types[0]]}, ${colours[pokemon.types[1]] || "white"}")>
             <img
               src=${pokemon.image}
             />
