@@ -1,3 +1,5 @@
+import { colours } from "./generate_index_page.js";
+
 const allPokData = JSON.parse(Deno.readTextFileSync("./data.json"));
 
 const htmlHead = `<html>
@@ -117,11 +119,13 @@ for (
     "steel",
   ]
 ) {
-  htmlBody ="";
+  htmlBody = "";
   for (const pokemon of allPokData) {
     if (pokemon.types.includes(type)) {
       htmlBody += `<div class="card">
-              <div class="image-container">
+               <div class="image-container" style="background-image: linear-gradient(${
+        colours[pokemon.types[0]]
+      }, ${(colours[pokemon.types[1]] || "white")})">
                 <img
                   src=${pokemon.image}
                 />

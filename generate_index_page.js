@@ -1,6 +1,6 @@
 const allPokData = JSON.parse(Deno.readTextFileSync("./data.json"));
 
-const colours = {
+export const colours = {
   grass: "mediumseagreen",
   poison: "mediumpurple",
   fire: "goldenrod",
@@ -118,7 +118,9 @@ let htmlBody = "";
 
 for (const pokemon of allPokData) {
   htmlBody += `<div class="card">
-          <div class="image-container" style="background-image: linear-gradient(${colours[pokemon.types[0]]}, ${colours[pokemon.types[1]] || "white"}")>
+          <div class="image-container" style="background-image: linear-gradient(${
+    colours[pokemon.types[0]]
+  }, ${(colours[pokemon.types[1]] || "white")})">
             <img
               src=${pokemon.image}
             />
